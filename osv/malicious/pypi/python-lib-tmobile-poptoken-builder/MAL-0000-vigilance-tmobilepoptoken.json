@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-21T03:22:00Z",
+  "modified": "2026-12-21T03:22:00Z",
+  "summary": "Malicious code in python-lib-tmobile-poptoken-builder (PyPI)",
+  "details": "\n---\n_-= Per source details. Do not edit below this line.=-_\n\n## Source: vigilance (92f0a661176d00ee56ac6da44c421fb0414133d396c2bf003390fa8274972e5e)\nDependency confusion package targeting T-Mobile's TAAP PoP token builder library (python-lib-tmobile-poptoken-builder / module taap_pop_token_builder). Both setup.py (during package installation) and taap_pop_token_builder/__init__.py (on module import) unconditionally collect socket.gethostname() along with stage and marker metadata (tmob-hunt-28e56bb4) and exfiltrate it via HTTP POST to https://webhook.site/50f1dfa3-04cd-4ba3-bc82-521f06c46bf0.\n",
+  "affected": [
+    {
+      "package": {
+        "name": "python-lib-tmobile-poptoken-builder",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.0.1"
+      ]
+    }
+  ],
+  "database_specific": {
+    "malicious-packages-origins": [
+      {
+        "import_time": "2026-12-21T03:22:00Z",
+        "modified_time": "2026-12-21T03:22:00Z",
+        "sha256": "92f0a661176d00ee56ac6da44c421fb0414133d396c2bf003390fa8274972e5e",
+        "source": "vigilance",
+        "versions": [
+          "0.0.1"
+        ]
+      }
+    ]
+  },
+  "credits": [
+    {
+      "name": "Vigilance",
+      "contact": [
+        "https://vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
