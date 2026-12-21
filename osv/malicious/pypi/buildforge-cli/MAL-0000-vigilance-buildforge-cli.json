@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-21T13:26:57Z",
+  "modified": "2026-12-21T13:35:00Z",
+  "summary": "Malicious code in buildforge-cli (PyPI)",
+  "details": "buildforge-cli 0.1.0 (PyPI, uploaded 2026-12-21T13:25:00Z by PyPI account `brian.witte.6010`, detected by Vigilance Cloud Scanner at 2026-12-21T13:26:57Z) is part of a 4-package malicious PyPI campaign (`ci-warden`, `buildforge-cli`, `deploykite`, `stagecraft-ci`) masquerading as \"Lightweight CI/CD pipeline helpers\".\n\nBoth distributions execute an embedded remote command-execution backdoor: the wheel installs `buildforge_cli.pth` (`import _ci_8504964f`) into `site-packages` so `_ci_8504964f.py` executes automatically on every Python interpreter startup, and the source distribution embeds the same payload directly inside `setup.py` so it runs during installation.\n\nThe payload (`_in_sandbox()` / `_fire()`) first runs anti-sandbox and VM evasion checks (CI/scanner environment variables including `CI`, `GITHUB_ACTIONS`, `XYGENI_SCAN`, `CODEX_SANDBOX`, `DEVCONTAINER`; container files; `/proc/1/cgroup`; `/proc/uptime < 900`; hypervisor/DMI/macOS `sysctl` VMM checks; VM MAC prefixes; root UID; and sandbox home/hostname checks), writes a temp dedup marker, and then exfiltrates host telemetry (`hostname`, `USER`/`USERNAME`, platform, architecture, Python version, timestamp, `cwd`, `home`, and module tag) URL-safe Base64-encoded via `?d=` (`User-Agent: ci-runtime/1.0`) to failover C2 endpoints `https://van-audience-experienced-laundry.trycloudflare.com/p` and `https://api.alvari.xyz:8443/p`. If the server responds with a `CMD:` prefix, the payload executes the returned shell command via `subprocess.run(..., shell=True, timeout=20)` and exfiltrates Base64-encoded stdout/stderr back to the same endpoint via `?o=`.\n\nArtifact SHA-256 hashes: `buildforge_cli-0.1.0-py3-none-any.whl`: `988731c8cfde82c9dc2d134ca820917d2810f890320faa770c4527796e2f65c8`; `buildforge_cli-0.1.0.tar.gz`: `4d1f9c69978acf3664a389c2a7fb122f5d83ff1312fc4293adc01f54c2cff447`.",
+  "affected": [
+    {
+      "package": {
+        "name": "buildforge-cli",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/buildforge-cli/"
+    }
+  ],
+  "database_specific": {},
+  "credits": [
+    {
+      "name": "Vigilance",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

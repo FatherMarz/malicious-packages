@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-21T13:26:57Z",
+  "modified": "2026-12-21T13:35:00Z",
+  "summary": "Malicious code in deploykite (PyPI)",
+  "details": "deploykite 0.1.0 (PyPI, uploaded 2026-12-21T13:25:08Z by PyPI account `brian.witte.6010`, detected by Vigilance Cloud Scanner at 2026-12-21T13:26:57Z) is part of a 4-package malicious PyPI campaign (`ci-warden`, `buildforge-cli`, `deploykite`, `stagecraft-ci`) masquerading as \"Lightweight CI/CD pipeline helpers\".\n\nBoth distributions execute an embedded remote command-execution backdoor: the wheel installs `deploykite.pth` (`import _ci_0f7b99a1`) into `site-packages` so `_ci_0f7b99a1.py` executes automatically on every Python interpreter startup, and the source distribution embeds the same payload directly inside `setup.py` so it runs during installation.\n\nThe payload (`_in_sandbox()` / `_fire()`) first runs anti-sandbox and VM evasion checks (CI/scanner environment variables including `CI`, `GITHUB_ACTIONS`, `XYGENI_SCAN`, `CODEX_SANDBOX`, `DEVCONTAINER`; container files; `/proc/1/cgroup`; `/proc/uptime < 900`; hypervisor/DMI/macOS `sysctl` VMM checks; VM MAC prefixes; root UID; and sandbox home/hostname checks), writes a temp dedup marker, and then exfiltrates host telemetry (`hostname`, `USER`/`USERNAME`, platform, architecture, Python version, timestamp, `cwd`, `home`, and module tag) URL-safe Base64-encoded via `?d=` (`User-Agent: ci-runtime/1.0`) to failover C2 endpoints `https://van-audience-experienced-laundry.trycloudflare.com/p` and `https://api.alvari.xyz:8443/p`. If the server responds with a `CMD:` prefix, the payload executes the returned shell command via `subprocess.run(..., shell=True, timeout=20)` and exfiltrates Base64-encoded stdout/stderr back to the same endpoint via `?o=`.\n\nArtifact SHA-256 hashes: `deploykite-0.1.0-py3-none-any.whl`: `2dd7a11c3e22009763ba9320098573e149b35f6672b939e590ed1d112a6d9b5a`; `deploykite-0.1.0.tar.gz`: `c135294992b70cdaba48d4d41f697472e501155933782115beaa3ff7d2679477`.",
+  "affected": [
+    {
+      "package": {
+        "name": "deploykite",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/deploykite/"
+    }
+  ],
+  "database_specific": {},
+  "credits": [
+    {
+      "name": "Vigilance",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
