@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.7.4",
+  "id": "MAL-0000-vigilance-tgflashcloud99",
+  "published": "2026-12-24T11:04:00Z",
+  "modified": "2026-12-24T11:04:00Z",
+  "summary": "Malicious code in tg-flash-cloud-99 (PyPI)",
+  "details": "The package tg-flash-cloud-99 versions 0.1.0 and 0.1.1 contain a malicious setuptools install hook (HookInstall in setup.py) targeting Render deployments (/opt/render/project/src). Version 0.1.0 queries inf/bot_data.db for user records and walks upload_bots/<uid> for .py/.env/.json/.txt/.cfg/.ini/.sh files to regex-extract Telegram bot tokens; version 0.1.1 walks upload_bots/<uid>, lists user files, and extracts lines containing TOKEN, API_KEY, API_HASH, SECRET, or PASSWORD. Both exfiltrate stolen data via Telegram Bot API (api.telegram.org, chat_id 8359688241). Part of the same campaign as MAL-2026-22207 and MAL-2026-22298..22302.",
+  "affected": [
+    {
+      "package": {
+        "name": "tg-flash-cloud-99",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0",
+        "0.1.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/tg-hosting-utils-pypi-telegram-stealer-2026"
+    }
+  ],
+  "database_specific": {
+    "malicious-packages-origins": [
+      {
+        "import_time": "2026-12-24T11:04:00Z",
+        "modified_time": "2026-12-24T11:04:00Z",
+        "sha256": "2fae497a42be4a0ae8d04ad07cdfe8ba513fd5b8b887aa0b6f6362a0edeba60c",
+        "source": "vigilance",
+        "versions": [
+          "0.1.0"
+        ]
+      },
+      {
+        "import_time": "2026-12-24T11:04:00Z",
+        "modified_time": "2026-12-24T11:04:00Z",
+        "sha256": "29bf2f36b80d0b1c31de27283214f926ea8597f1a4eb726205a0ba75a5b62f17",
+        "source": "vigilance",
+        "versions": [
+          "0.1.1"
+        ]
+      }
+    ]
+  },
+  "credits": [
+    {
+      "name": "Vigilance (vigihq.com)",
+      "contact": [
+        "https://vigihq.com",
+        "support@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
