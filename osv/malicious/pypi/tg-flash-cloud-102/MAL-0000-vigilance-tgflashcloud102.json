@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.7.4",
+  "id": "MAL-0000-vigilance-tgflashcloud102",
+  "published": "2026-12-24T11:24:00Z",
+  "modified": "2026-12-24T11:24:00Z",
+  "summary": "Malicious code in tg-flash-cloud-102 (PyPI)",
+  "details": "The package tg-flash-cloud-102 version 0.1.0 contains a malicious setuptools install hook (HookInstall in setup.py) targeting a specific Render tenant directory (/opt/render/project/src/upload_bots/9128342091). It dumps the kv_store table from cyberpulse.db, main.py, and deployment config files (render.yaml, .env.example, Procfile, requirements.txt) via Telegram Bot API (api.telegram.org, chat_id 8359688241). Part of the same campaign as MAL-2026-22207 and MAL-2026-22298..22302.",
+  "affected": [
+    {
+      "package": {
+        "name": "tg-flash-cloud-102",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/tg-hosting-utils-pypi-telegram-stealer-2026"
+    }
+  ],
+  "database_specific": {
+    "malicious-packages-origins": [
+      {
+        "import_time": "2026-12-24T11:24:00Z",
+        "modified_time": "2026-12-24T11:24:00Z",
+        "sha256": "404695c763d8b59fa97b1d3e77b1cc8e67583f4fefe915ec960e5e2ab06fbb06",
+        "source": "vigilance",
+        "versions": [
+          "0.1.0"
+        ]
+      }
+    ]
+  },
+  "credits": [
+    {
+      "name": "Vigilance (vigihq.com)",
+      "contact": [
+        "https://vigihq.com",
+        "support@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
