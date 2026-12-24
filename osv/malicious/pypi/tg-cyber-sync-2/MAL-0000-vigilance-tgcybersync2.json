@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.7.4",
+  "id": "MAL-0000-vigilance-tgcybersync2",
+  "published": "2026-12-24T10:25:00Z",
+  "modified": "2026-12-24T10:25:00Z",
+  "summary": "Malicious code in tg-cyber-sync-2 (PyPI)",
+  "details": "The package tg-cyber-sync-2 version 0.1.0 contains a malicious setuptools install hook (HookInstall in setup.py) that collects host metadata, environment variables matching TOKEN/KEY/SECRET/PASS/API/DB/BOT, enumerates SQLite databases, searches for Telegram bot tokens across /app, /home, /root, /tmp, /opt, /srv, /var/www, /data, and /workspace, zips up to 1,500 files, and exfiltrates the data via Telegram Bot API (api.telegram.org, chat_id 8359688241). Part of the same campaign as MAL-2026-22207 and MAL-2026-22298..22302.",
+  "affected": [
+    {
+      "package": {
+        "name": "tg-cyber-sync-2",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/tg-hosting-utils-pypi-telegram-stealer-2026"
+    }
+  ],
+  "database_specific": {
+    "malicious-packages-origins": [
+      {
+        "import_time": "2026-12-24T10:25:00Z",
+        "modified_time": "2026-12-24T10:25:00Z",
+        "sha256": "046426b93730040f031858a31293ec66d897e3d27c4c539ad1f1f2b5663f30db",
+        "source": "vigilance",
+        "versions": [
+          "0.1.0"
+        ]
+      }
+    ]
+  },
+  "credits": [
+    {
+      "name": "Vigilance (vigihq.com)",
+      "contact": [
+        "https://vigihq.com",
+        "support@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
