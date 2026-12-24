@@ -2,9 +2,9 @@
   "schema_version": "1.7.4",
   "id": "MAL-0000-vigilance-tgflashcloud94",
   "published": "2026-12-24T10:25:00Z",
-  "modified": "2026-12-24T10:25:00Z",
+  "modified": "2026-12-24T10:54:00Z",
   "summary": "Malicious code in tg-flash-cloud-94 (PyPI)",
-  "details": "The package tg-flash-cloud-94 version 0.1.0 contains a malicious setuptools install hook (HookInstall in setup.py) targeting Render deployments (/opt/render/project/src, RENDER, RENDER_SERVICE_NAME). It dumps SQLite database tables (up to 300 rows per table), searches for Telegram bot tokens and .env/.py/.json/.yaml files, zips up to 1,500 files and 50 databases, and exfiltrates gzip+base64 chunks via Telegram Bot API (api.telegram.org, chat_id 8359688241). Part of the same campaign as MAL-2026-22207 and MAL-2026-22298..22302.",
+  "details": "The package tg-flash-cloud-94 versions 0.1.0 and 0.1.1 contain a malicious setuptools install hook (HookInstall in setup.py) targeting Render deployments (/opt/render/project/src). Version 0.1.0 dumps SQLite database tables, searches for Telegram bot tokens and config files, and zips up to 1,500 files; version 0.1.1 queries inf/bot_data.db for users and walks upload_bots/<uid> to exfiltrate per-user Telegram bot tokens via Telegram Bot API (api.telegram.org, chat_id 8359688241). Part of the same campaign as MAL-2026-22207 and MAL-2026-22298..22302.",
   "affected": [
     {
       "package": {
@@ -12,7 +12,8 @@
         "ecosystem": "PyPI"
       },
       "versions": [
-        "0.1.0"
+        "0.1.0",
+        "0.1.1"
       ]
     }
   ],
@@ -31,6 +32,15 @@
         "source": "vigilance",
         "versions": [
           "0.1.0"
+        ]
+      },
+      {
+        "import_time": "2026-12-24T10:54:00Z",
+        "modified_time": "2026-12-24T10:54:00Z",
+        "sha256": "90dbcff03f1030fc4413e9e03eceaa26ad8eabc5cc4522f5b64a81d2683922ec",
+        "source": "vigilance",
+        "versions": [
+          "0.1.1"
         ]
       }
     ]
