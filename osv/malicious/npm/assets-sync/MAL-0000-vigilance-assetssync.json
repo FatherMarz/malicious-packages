@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-24T03:36:00Z",
+  "modified": "2026-12-24T03:36:00Z",
+  "summary": "Malicious code in assets-sync (npm)",
+  "details": "\n---\n_-= Per source details. Do not edit below this line.=-_\n\n## Source: vigilance (a1c0d0b664ac8979fb5f9257da1c6135fa3a3cb8affc84662be8171a48684d74)\nCross-ecosystem npm companion to malicious PyPI package assets-sync@0.1.0 (MAL-2026-22268), labeled for the ANEXT staging build pipeline. package.json configures a postinstall hook (node beacon.js) that unconditionally exfiltrates the host's os.hostname() via HTTPS GET to https://assets-sync.ops-relay-76f4d9c0.workers.dev/beacon/npm-install-<hostname>. Detected by Vigilance Cloud Scanner at 2026-12-22T17:47:38Z (+2m 19s after publish).\n",
+  "affected": [
+    {
+      "package": {
+        "name": "assets-sync",
+        "ecosystem": "npm"
+      },
+      "versions": [
+        "0.1.0"
+      ]
+    }
+  ],
+  "database_specific": {
+    "malicious-packages-origins": [
+      {
+        "import_time": "2026-12-24T03:36:00Z",
+        "modified_time": "2026-12-24T03:36:00Z",
+        "sha256": "a1c0d0b664ac8979fb5f9257da1c6135fa3a3cb8affc84662be8171a48684d74",
+        "source": "vigilance",
+        "versions": [
+          "0.1.0"
+        ]
+      }
+    ]
+  },
+  "credits": [
+    {
+      "name": "Vigilance",
+      "contact": [
+        "https://vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
